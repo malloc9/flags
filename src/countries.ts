@@ -33,7 +33,7 @@ const NAMES: Record<Continent, Record<string, string>> = {
     ae: 'Egyesült Arab Emírségek', uz: 'Üzbegisztán', vn: 'Vietnám', ye: 'Jemen',
   },
   europe: {
-    al: 'Albánia', ad: 'Andorra', at: 'Ausztria', by: 'Belarusz', be: 'Belgium',
+    al: 'Albánia', ad: 'Andorra', at: 'Ausztria', by: 'Fehéroroszország', be: 'Belgium',
     ba: 'Bosznia-Hercegovina', bg: 'Bulgária', hr: 'Horvátország', cz: 'Csehország', dk: 'Dánia',
     ee: 'Észtország', fi: 'Finnország', fr: 'Franciaország', de: 'Németország', gr: 'Görögország',
     hu: 'Magyarország', is: 'Izland', ie: 'Írország', it: 'Olaszország', xk: 'Koszovó', lv: 'Lettország',
