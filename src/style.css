@@ -1,0 +1,196 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: #f4f4f8;
+  --surface: #ffffff;
+  --line: #d5d3df;
+  --ink: #1d1a2b;
+  --soft-ink: #5e5a70;
+  /* Purple is almost absent from national flags, so the accent never competes with one. */
+  --accent: #5b2a9d;
+  --on-accent: #ffffff;
+  --right: #13713b;
+  --wrong: #b3261e;
+  --on-result: #ffffff;
+  --flag-edge: rgb(29 26 43 / 0.45);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #16141f;
+    --surface: #262333;
+    --line: #454056;
+    --ink: #f0eef7;
+    --soft-ink: #b0abc3;
+    --accent: #bda3f3;
+    --on-accent: #21103f;
+    --right: #6fd195;
+    --wrong: #ff9b90;
+    --on-result: #16141f;
+    --flag-edge: rgb(240 238 247 / 0.5);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 500 1.0625rem/1.4 'Bricolage Grotesque', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, p, ul, fieldset { margin: 0; padding: 0; border: 0; }
+h1:focus { outline: none; }
+img { display: block; }
+
+#app {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(100%, 30rem);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+}
+
+button {
+  min-height: 3.25rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.primary { background: var(--accent); color: var(--on-accent); }
+.secondary { border-color: var(--accent); color: var(--accent); }
+.quiet { color: var(--soft-ink); }
+:is(button, .choice input):focus-visible,
+.choice input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.strip img, .flag, .results li img { filter: drop-shadow(0 0 1px var(--flag-edge)); }
+.bottom { display: grid; gap: 0.6rem; margin-top: auto; }
+
+/* Start */
+.start h1 { font-size: 2.75rem; font-weight: 750; line-height: 1.1; letter-spacing: -0.03em; }
+.strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; margin-top: 1rem; }
+.strip img { width: 100%; aspect-ratio: 4 / 3; }
+.start form { display: flex; flex: 1; flex-direction: column; gap: 1.5rem; }
+legend { margin-bottom: 0.6rem; padding: 0; font-weight: 650; }
+.regions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.regions .choice:first-child { grid-column: 1 / -1; }
+.lengths { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.6rem; }
+.choice { position: relative; display: block; cursor: pointer; }
+.choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choice span {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  text-align: center;
+}
+.choice input:checked + span { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.best { color: var(--soft-ink); text-align: center; }
+
+/* Quiz */
+#app.quiz { gap: 1rem; }
+.status { display: flex; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.exit { margin-right: -1.25rem; }
+.progress { display: flex; gap: 3px; }
+.progress i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.progress .current { background: var(--accent); }
+.progress .right { background: var(--right); }
+.progress .wrong { background: var(--wrong); }
+.stage { display: grid; flex: 1; place-items: center; }
+.flag { width: min(100%, 24rem, 48dvh); aspect-ratio: 4 / 3; }
+.answers { display: grid; gap: 0.6rem; }
+.answers h1 { margin-bottom: 0.25rem; font-size: 1.25rem; font-weight: 650; }
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-color: var(--line);
+  background: var(--surface);
+  line-height: 1.2;
+  text-align: left;
+}
+.option:disabled { color: var(--soft-ink); cursor: default; }
+.option.right, .option.wrong { color: var(--on-result); }
+.option.right { border-color: var(--right); background: var(--right); }
+.option.wrong { border-color: var(--wrong); background: var(--wrong); }
+.option.right::after { content: '✓' / ''; }
+.option.wrong::after { content: '✕' / ''; }
+/* Always takes up the same space, so answering never moves the buttons. */
+.after { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.feedback { font-weight: 650; line-height: 1.25; }
+.next { flex: none; }
+
+dialog {
+  width: min(calc(100% - 2.5rem), 24rem);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+dialog::backdrop { background: rgb(10 8 18 / 0.6); }
+dialog form { display: grid; gap: 0.75rem; }
+dialog h2 { font-size: 1.375rem; }
+dialog p { margin-bottom: 0.5rem; color: var(--soft-ink); }
+
+/* Results */
+.results header { text-align: center; }
+.results h1 { font-size: 1.25rem; font-weight: 650; }
+.score { font-size: 6rem; font-weight: 750; line-height: 1.05; letter-spacing: -0.05em; }
+.record { display: block; color: var(--accent); }
+.results h2 { margin-bottom: 0.75rem; font-size: 1.125rem; font-weight: 650; }
+.results ul { display: grid; gap: 0.75rem; list-style: none; }
+.results li { display: flex; align-items: center; gap: 1rem; }
+.results li img { flex: none; width: 4.5rem; aspect-ratio: 4 / 3; }
+.perfect { text-align: center; font-weight: 650; }
+
+/* Small phones: everything in a question stays visible without scrolling. */
+@media (max-height: 700px) {
+  button, .choice span { min-height: 2.75rem; padding-block: 0.3rem; }
+  .status { margin-block: -0.5rem; }
+  #app.start, .start form { gap: 1rem; }
+  .start h1 { font-size: 2.25rem; }
+  .start .strip { margin-top: 0.6rem; }
+  .start .bottom { gap: 0.3rem; }
+  #app.quiz { gap: 0.75rem; }
+  .flag { width: min(100%, 38dvh); }
+  .answers { gap: 0.4rem; }
+  .answers h1 { margin-bottom: 0; }
+  .after { min-height: 3rem; }
+}
+
+/* Phones held sideways: flag and answers next to each other. */
+@media (orientation: landscape) and (max-height: 540px) {
+  #app { width: min(100%, 56rem); padding-block: 0.75rem; }
+  #app.quiz { display: grid; grid-template: auto 1fr / 1fr 1fr; column-gap: 1.5rem; }
+  .quiz header { grid-column: 1 / -1; }
+  .quiz .flag { width: min(100%, 85dvh); }
+  .answers { align-content: center; }
+  .option { min-height: 2.5rem; }
+}
