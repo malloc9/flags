@@ -9,7 +9,12 @@ export default defineConfig({
       // "prompt" without a prompt: a new version waits until the app is closed, so it never interrupts a round.
       registerType: 'prompt',
       injectRegister: 'script-defer',
-      workbox: { globPatterns: ['**/*.{html,js,css,svg,png,woff2}'] },
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.js',
+      // The icons already match the pattern below; listing them twice would make the install fail.
+      includeManifestIcons: false,
+      injectManifest: { globPatterns: ['**/*.{html,js,css,svg,png,woff2}'] },
       manifest: {
         name: 'Zászlókvíz',
         short_name: 'Zászlókvíz',
